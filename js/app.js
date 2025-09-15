@@ -122,6 +122,7 @@ do {
 
     action = prompt(promptContent);
     isCorrectAction = calc.isCorrectAction(action);
+
     if(isCorrectAction) {
         number1 = prompt('Podaj liczbę nr 1');
         if (number1 === null) break;
@@ -129,16 +130,22 @@ do {
         number2 = prompt('Podaj liczbę nr 2');
         if (number2 === null) break;
 
-        if(action === '+') {
-            calc.add(number1, number2);
-        } else if(action === '-') {
-            calc.subtract(number1, number2);
-        } else if(action === '*') {
-            calc.multiply(number1, number2);
-        } else if(action === '/') {
-            calc.divide(number1, number2);
-        } else if(action === '^') {
-            calc.pow(number1, number2);
+        switch(action) {
+            case '+':
+                calc.add(number1, number2);
+                break;
+            case '-':
+                calc.subtract(number1, number2);
+                break;
+            case '*':
+                calc.multiply(number1, number2);
+                break;
+            case '/':
+                calc.divide(number1, number2);
+                break;
+            case '^':
+                calc.pow(number1, number2);
+                break;
         }
     } else {
         if (action !== null) {
