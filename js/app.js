@@ -1,39 +1,106 @@
 function Calculator() {
-    this.actions = ['+', '-', '*', '/', '^'];
-    this.history = [];
+	this.actions = {
+		'+': this.add,
+		'-': this.substract,
+		'*': this.multiply,
+		'/': this.divide,
+		'^': this.power,
+	};
+	this.history = [];
 }
 
-Calculator.prototype.isCorrectAction = function(action) {
-    return this.actions.includes(action);
-}
+Calculator.prototype.isCorrectAction = function (action) {
+	return Object.keys(this.actions).includes(action);
+};
 
-Calculator.prototype.getHistoryAsString = function() {
-    return this.history.join('\n');
-}
+Calculator.prototype.getHistoryAsString = function () {
+	return this.history.join('\n');
+};
 
-Calculator.prototype.add = function(num1, num2) {
-    // 1. zamień wartości przekazane przez parametr na typ number
-    // 2. sprawdź czy są one poprawne
-    // 3. jeśli tak to wykonaj działanie i zapisz jego resultat
-    // 4. dodaj do historii operacji to działanie w fomie: 1 + 1 = 2
-}
+Calculator.prototype.isCorrectNumber = function (num) {
+	if (typeof num === 'number' && num === num) {
+		return true;
+	}
+	return false;
+};
+
+Calculator.prototype.addToHistory = function (val1, val2, result, action) {
+	this.history.push(`${val1} ${action} ${val2} = ${result}`);
+};
+
+Calculator.prototype.add = function (val1, val2) {
+	return val1 + val2;
+};
+
+Calculator.prototype.substract = function (val1, val2) {
+	return val1 - val2;
+};
+
+Calculator.prototype.multiply = function (val1, val2) {
+	return val1 * val2;
+};
+
+Calculator.prototype.divide = function (val1, val2) {
+	if (val2 !== 0) {
+		return val1 / val2;
+	}
+	return null;
+};
+
+Calculator.prototype.power = function (base, exponent) {
+	let i = 1;
+	result = base;
+
+	if (exponent === 0) {
+		result = 1;
+	} else if (exponent < 0) {
+		i = -1;
+		while (i > exponent) {
+			result *= base;
+			i--;
+		}
+		result = 1 / result;
+	} else {
+		while (i < exponent) {
+			result *= base;
+			i++;
+		}
+	}
+
+	return result;
+};
+
+Calculator.prototype.operation = function (num1, num2, action) {
+	const val1 = parseFloat(num1.replace(',', '.'));
+	const val2 = parseFloat(num2.replace(',', '.'));
+
+	if (this.isCorrectNumber(val1) && this.isCorrectNumber(val2)) {
+		const actionFunc = this.actions[action];
+
+		if (typeof actionFunc === 'function') {
+			const result = actionFunc(val1, val2);
+			this.addToHistory(val1, val2, result, action);
+			return result;
+		}
+	}
+
+	return null;
+};
 
 const calc = new Calculator();
 let action, promptContent, isCorrectAction, number1, number2;
-do { 
-    promptContent = 'Podaj jaką operację chcesz wykonać (+, -, *, /, ^) i potwierdź. \n'; // \n - znak nowej linii
-    promptContent += 'Jeśli chcesz zrezygnować wciśnij Anuluj. \n';
-    promptContent += 'Lista poprzednich operacji: \n' + calc.getHistoryAsString();
+do {
+	promptContent =
+		'Podaj jaką operację chcesz wykonać (+, -, *, /, ^) i potwierdź. \n'; // \n - znak nowej linii
+	promptContent += 'Jeśli chcesz zrezygnować wciśnij Anuluj. \n';
+	promptContent += 'Lista poprzednich operacji: \n' + calc.getHistoryAsString();
 
-    action = prompt(promptContent);
-    isCorrectAction = calc.isCorrectAction(action);
-    if(isCorrectAction) {
-        number1 = prompt('Podaj liczbę nr 1');
-        number2 = prompt('Podaj liczbę nr 2');
+	action = prompt(promptContent);
+	isCorrectAction = calc.isCorrectAction(action);
+	if (isCorrectAction) {
+		number1 = prompt('Podaj liczbę nr 1');
+		number2 = prompt('Podaj liczbę nr 2');
 
-        if(action === '+') {
-            calc.add(number1, number2);
-        }
-    }
-    
-} while(calc.isCorrectAction(action));
+		calc.operation(number1, number2, action);
+	}
+} while (calc.isCorrectAction(action));
