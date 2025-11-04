@@ -1,10 +1,17 @@
 function Calculator() {
-  this.actions = ["+", "-", "*", "/", "^"];
+  console.log(this);
+  this.actions = {
+    "+": "add",
+    "-": "subtract",
+    "*": "multiply",
+    "/": "divide",
+    "^": "power",
+  };
   this.history = [];
 }
 
 Calculator.prototype.isCorrectAction = function (action) {
-  return this.actions.includes(action); // zwraca true lub false
+  return typeof this.actions[action] !== "undefined";
 };
 
 Calculator.prototype.getHistoryAsString = function () {
@@ -23,7 +30,8 @@ Calculator.prototype.performCalculation = function (
 };
 Calculator.prototype.add = function (num1, num2) {
   const result = num1 + num2;
-  return this.performCalculation(num1, num2, "+", result);
+  return result;
+  // return this.performCalculation(num1, num2, "+", result);
 
   // 1. zamień wartości przekazane przez parametr na typ number
   // 2. sprawdź czy są one poprawne
@@ -31,19 +39,19 @@ Calculator.prototype.add = function (num1, num2) {
   // 4. dodaj do historii operacji to działanie w fomie: 1 + 1 = 2
 };
 
-Calculator.prototype.substract = function (num1, num2) {
+Calculator.prototype.subtract = function (num1, num2) {
   const result = num1 - num2;
-  return this.performCalculation(num1, num2, "-", result);
+  return result;
 };
 
 Calculator.prototype.multiply = function (num1, num2) {
   const result = num1 * num2;
-  return this.performCalculation(num1, num2, "*", result);
+  return result;
 };
 
 Calculator.prototype.divide = function (num1, num2) {
   const result = num1 / num2;
-  return this.performCalculation(num1, num2, "/", result);
+  return result;
 };
 
 Calculator.prototype.power = function (num1, num2) {
@@ -53,7 +61,7 @@ Calculator.prototype.power = function (num1, num2) {
     result = result * num1;
     counter = counter + 1;
   }
-  return this.performCalculation(num1, num2, "^", result);
+  return result;
 };
 
 const calc = new Calculator();
@@ -70,24 +78,13 @@ do {
     number1 = Number(prompt("Podaj liczbę nr 1"));
     number2 = Number(prompt("Podaj liczbę nr 2"));
 
-    let result;
-    switch (action) {
-      case "+":
-        result = calc.add(number1, number2);
-        break;
-      case "-":
-        result = calc.substract(number1, number2);
-        break;
-      case "*":
-        result = calc.multiply(number1, number2);
-        break;
-      case "/":
-        result = calc.divide(number1, number2);
-        break;
-      case "^":
-        result = calc.power(number1, number2);
-        console.log(result);
-        break;
-    }
+    // action = +, -, *, /, ^
+    // operation = add, subtract, etc.
+    // calc.actions = cały obiekt actions
+
+    const operation = calc.actions[action];
+    const method = calc[operation];
+    const result = method(number1, number2);
+    calc.performCalculation(number1, number2, action, result);
   }
 } while (calc.isCorrectAction(action));
