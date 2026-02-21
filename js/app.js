@@ -77,22 +77,14 @@ do {
 		number1 = prompt('Podaj liczbę nr 1');
 		number2 = prompt('Podaj liczbę nr 2');
 
-		switch (action) {
-			case '+':
-				calc.add(number1, number2);
-				break;
-			case '-':
-				calc.subtract(number1, number2);
-				break;
-			case '*':
-				calc.multiply(number1, number2);
-				break;
-			case '/':
-				calc.divide(number1, number2);
-				break;
-			case '^':
-				calc.power(number1, number2);
-				break;
-		}
+		const operations = {
+			'+': calc.add.bind(calc),
+			'-': calc.subtract.bind(calc),
+			'*': calc.multiply.bind(calc),
+			'/': calc.divide.bind(calc),
+			'^': calc.power.bind(calc),
+		};
+
+		operations[action](number1, number2);
 	}
 } while (isCorrectAction);
