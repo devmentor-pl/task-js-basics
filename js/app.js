@@ -1,10 +1,23 @@
 function Calculator() {
-	this.actions = ['+', '-', '*', '/', '^'];
+	this.operations = {
+		'+': (a, b) => a + b,
+		'-': (a, b) => a - b,
+		'*': (a, b) => a * b,
+		'/': (a, b) => a / b,
+		'^': (a, b) => {
+			let result = 1;
+			for (let i = 0; i < b; i++) {
+				result *= a;
+			}
+			return result;
+		},
+	};
+
 	this.history = [];
 }
 
 Calculator.prototype.isCorrectAction = function (action) {
-	return this.actions.includes(action);
+	return action in this.operations;
 };
 
 Calculator.prototype.getHistoryAsString = function () {
@@ -23,48 +36,21 @@ Calculator.prototype.convertToNumber = function (num1, num2) {
 	return [a, b];
 };
 
-Calculator.prototype.calculateResult = function (num1, num2, operator, operationFunction) {
+Calculator.prototype.calculateResult = function (num1, num2, operator) {
 	const numbers = this.convertToNumber(num1, num2);
 	if (!numbers) return;
 
 	const [a, b] = numbers;
-	const result = operationFunction(a, b);
+
+	const result = this.operations[operator](a, b);
 
 	this.history.push(`${a} ${operator} ${b} = ${result}`);
 	return result;
 };
 
-Calculator.prototype.add = function (num1, num2) {
-	return this.calculateResult(num1, num2, '+', (a, b) => a + b);
-};
-
-Calculator.prototype.subtract = function (num1, num2) {
-	return this.calculateResult(num1, num2, '-', (a, b) => a - b);
-};
-
-Calculator.prototype.multiply = function (num1, num2) {
-	return this.calculateResult(num1, num2, '*', (a, b) => a * b);
-};
-
-Calculator.prototype.divide = function (num1, num2) {
-	return this.calculateResult(num1, num2, '/', (a, b) => a / b);
-};
-
-Calculator.prototype.power = function (num1, num2) {
-	return this.calculateResult(num1, num2, '^', (a, b) => {
-		let i = 0;
-		let result = 1;
-
-		while (i < b) {
-			result *= a;
-			i++;
-		}
-		return result;
-	});
-};
-
 const calc = new Calculator();
 let action, promptContent, isCorrectAction, number1, number2;
+
 do {
 	promptContent = 'Podaj jaką operację chcesz wykonać (+, -, *, /, ^) i potwierdź. \n'; // \n - znak nowej linii
 	promptContent += 'Jeśli chcesz zrezygnować wciśnij Anuluj. \n';
@@ -77,14 +63,6 @@ do {
 		number1 = prompt('Podaj liczbę nr 1');
 		number2 = prompt('Podaj liczbę nr 2');
 
-		const operations = {
-			'+': calc.add.bind(calc),
-			'-': calc.subtract.bind(calc),
-			'*': calc.multiply.bind(calc),
-			'/': calc.divide.bind(calc),
-			'^': calc.power.bind(calc),
-		};
-
-		operations[action](number1, number2);
+		calc.calculateResult(number1, number2, action);
 	}
 } while (isCorrectAction);
