@@ -91,25 +91,16 @@ do {
 
         if(action === '+') {
             calc.add(action, number1, number2);
-        }
-
-        if(action === '-') {
+        } else if(action === '-') {
             calc.substract(action, number1, number2);
-        }
-
-        if(action === '*') {
+        } else if(action === '*') {
             calc.multiply(action, number1, number2);
-        }
-
-        if(action === '/') {
+        } else if(action === '^') {
+            calc.power(action, number1, number2);
+        } else if(action === '/') {
             calc.divide(action, number1, number2);
         }
-
-        if(action === '^') {
-            calc.power(action, number1, number2);
-        }
     }
-    
 } while(calc.isCorrectAction(action));
 
 console.log(calc);
