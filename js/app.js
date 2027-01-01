@@ -41,6 +41,16 @@ Calculator.prototype.multiply = function (multiNum1, multiNum2) {
     }
 }
 
+Calculator.prototype.divide = function (divNum1, divNum2) {
+    const divNumb1 = parseFloat(divNum1);
+    const divNumb2 = parseFloat(divNum2);
+
+    if(!Number.isNaN(divNumb1) && !Number.isNaN(divNumb2)) {
+        const divResult = divNumb1 / divNumb2;
+        this.history.push(divNumb1 + ' / ' + divNumb2 + ' = ' + divResult);
+    }
+}
+
 const calc = new Calculator();
 let action, promptContent, isCorrectAction, number1, number2;
 do {
@@ -62,6 +72,9 @@ do {
         }
         if(action === '*') {
             calc.multiply(number1, number2);
+        }
+        if(action === '/') {
+            calc.divide(number1, number2);
         }
     }
 
