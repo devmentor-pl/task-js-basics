@@ -31,6 +31,16 @@ Calculator.prototype.subtract = function (subNum1, subNum2) {
     }
 }
 
+Calculator.prototype.multiply = function (multiNum1, multiNum2) {
+    const multiNumb1 = parseFloat(multiNum1);
+    const multiNumb2 = parseFloat(multiNum2);
+
+    if(!Number.isNaN(multiNumb1) && !Number.isNaN(multiNumb2)) {
+        const multiResult = multiNumb1 * multiNumb2
+        this.history.push(multiNumb1 + ' * ' + multiNumb2 + ' = ' + multiResult);
+    }
+}
+
 const calc = new Calculator();
 let action, promptContent, isCorrectAction, number1, number2;
 do {
@@ -49,6 +59,9 @@ do {
         }
         if(action === '-') {
             calc.subtract(number1, number2);
+        }
+        if(action === '*') {
+            calc.multiply(number1, number2);
         }
     }
 
