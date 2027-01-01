@@ -22,65 +22,65 @@ Calculator.prototype.addToHistory = function (numbers, action, result) {
     this.history.push(numbers[0] + ' ' + action + ' ' + numbers[1] + ' = ' + result);
 }
 
-Calculator.prototype.add = function (addNum1, addNum2) {
-    const addNumbers = this.convertNumbers(addNum1, addNum2);
+Calculator.prototype.add = function (Num1, Num2) {
+    const numbers = this.convertNumbers(Num1, Num2);
 
-    if (this.areValidNumbers(addNumbers)) {
-        const addResult = addNumbers[0] + addNumbers[1];
-        this.addToHistory(addNumbers, '+', addResult);
+    if (this.areValidNumbers(numbers)) {
+        const result = numbers[0] + numbers[1];
+        this.addToHistory(numbers, '+', result);
     }
 }
 
-Calculator.prototype.subtract = function (subNum1, subNum2) {
-    const subNumbers = this.convertNumbers(subNum1, subNum2);
+Calculator.prototype.subtract = function (Num1, Num2) {
+    const numbers = this.convertNumbers(Num1, Num2);
 
-    if (this.areValidNumbers(subNumbers)) {
-        const subResult = subNumbers[0] - subNumbers[1];
-        this.addToHistory(subNumbers, '-', subResult);
+    if (this.areValidNumbers(numbers)) {
+        const result = numbers[0] - numbers[1];
+        this.addToHistory(numbers, '-', result);
     }
 }
 
-Calculator.prototype.multiply = function (multiNum1, multiNum2) {
-    const multiNumbers = this.convertNumbers(multiNum1, multiNum2);
+Calculator.prototype.multiply = function (Num1, Num2) {
+    const numbers = this.convertNumbers(Num1, Num2);
 
-    if (this.areValidNumbers(multiNumbers)) {
-        const multiResult = multiNumbers[0] * multiNumbers[1]
-        this.addToHistory(multiNumbers, '*', multiResult);
+    if (this.areValidNumbers(numbers)) {
+        const result = numbers[0] * numbers[1]
+        this.addToHistory(numbers, '*', result);
     }
 }
 
-Calculator.prototype.divide = function (divNum1, divNum2) {
-    const divNumbers = this.convertNumbers(divNum1, divNum2);
+Calculator.prototype.divide = function (Num1, Num2) {
+    const numbers = this.convertNumbers(Num1, Num2);
 
-    if (divNumbers[1] === 0) {
+    if (numbers[1] === 0) {
+        return alert('Nie można dzielić przez zero');
+    }
+    else if (this.areValidNumbers(numbers)) {
+        const result = numbers[0] / numbers[1];
+        this.addToHistory(numbers, '/', result);
+    }
+}
+
+Calculator.prototype.power = function (Num1, Num2) {
+    const numbers = this.convertNumbers(Num1, Num2);
+
+    if (numbers[0] === 0 || numbers[1] === 0) {
         return alert('Podaj wartość większą niż 0');
     }
-    else if (this.areValidNumbers(divNumbers)) {
-        const divResult = divNumbers[0] / divNumbers[1];
-        this.addToHistory(divNumbers, '/', divResult);
-    }
-}
-
-Calculator.prototype.power = function (powNum1, powNum2) {
-    const powNumbers = this.convertNumbers(powNum1, powNum2);
-
-    if (powNumbers[0] === 0 || powNumbers[1] === 0) {
-        return alert('Podaj wartość większą niż 0');
-    }
-    else if (this.areValidNumbers(powNumbers)) {
-        let powResult = 1;
+    else if (this.areValidNumbers(numbers)) {
+        let result = 1;
         let i = 1;
         let expression = '';
 
-        if (powNumbers[0] > 0 && powNumbers[1] > 0) {
-            while (i <= powNumbers[1]) {
-                if (i < powNumbers[1]) {
-                    expression += powNumbers[0] + ' * ';
-                } else { expression += powNumbers[0] }
-                powResult *= powNumbers[0];
+        if (numbers[0] > 0 && numbers[1] > 0) {
+            while (i <= numbers[1]) {
+                if (i < numbers[1]) {
+                    expression += numbers[0] + ' * ';
+                } else { expression += numbers[0] }
+                result *= numbers[0];
                 i++;
             }
-            this.history.push(expression + ' = ' + powResult);
+            this.history.push(expression + ' = ' + result);
         }
     }
 }
