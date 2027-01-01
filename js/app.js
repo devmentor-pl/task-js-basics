@@ -11,68 +11,71 @@ Calculator.prototype.getHistoryAsString = function () {
     return this.history.join('\n');
 }
 
-Calculator.prototype.add = function (addNum1, addNum2) {
-    const addNumb1 = parseFloat(addNum1);
-    const addNumb2 = parseFloat(addNum2);
+Calculator.prototype.convertNumbers = function (num1, num2) {
+    return [parseFloat(num1), parseFloat(num2)];
+}
 
-    if (!Number.isNaN(addNumb1) && !Number.isNaN(addNumb2)) {
-        const addResult = addNumb1 + addNumb2;
-        this.history.push(addNumb1 + ' + ' + addNumb2 + ' = ' + addResult);
+Calculator.prototype.areValidNumbers = function (numbers) {
+    return !Number.isNaN(numbers[0]) && !Number.isNaN(numbers[1]);
+}
+
+Calculator.prototype.add = function (addNum1, addNum2) {
+    const addNumbers = this.convertNumbers(addNum1, addNum2);
+
+    if (this.areValidNumbers(addNumbers)) {
+        const addResult = addNumbers[0] + addNumbers[1];
+        this.history.push(addNumbers[0] + ' + ' + addNumbers[1] + ' = ' + addResult);
     }
 
 }
 
 Calculator.prototype.subtract = function (subNum1, subNum2) {
-    const subNumb1 = parseFloat(subNum1);
-    const subNumb2 = parseFloat(subNum2);
+    const subNumbers = this.convertNumbers(subNum1, subNum2);
 
-    if (!Number.isNaN(subNumb1) && !Number.isNaN(subNumb2)) {
-        const subResult = subNumb1 - subNumb2;
-        this.history.push(subNumb1 + ' - ' + subNumb2 + ' = ' + subResult);
+    if (this.areValidNumbers(subNumbers)) {
+        const subResult = subNumbers[0] - subNumbers[1];
+        this.history.push(subNumbers[0] + ' - ' + subNumbers[1] + ' = ' + subResult);
     }
 }
 
 Calculator.prototype.multiply = function (multiNum1, multiNum2) {
-    const multiNumb1 = parseFloat(multiNum1);
-    const multiNumb2 = parseFloat(multiNum2);
+    const multiNumbers = this.convertNumbers(multiNum1, multiNum2);
 
-    if (!Number.isNaN(multiNumb1) && !Number.isNaN(multiNumb2)) {
-        const multiResult = multiNumb1 * multiNumb2
-        this.history.push(multiNumb1 + ' * ' + multiNumb2 + ' = ' + multiResult);
+    if (this.areValidNumbers(multiNumbers)) {
+        const multiResult = multiNumbers[0] * multiNumbers[1]
+        this.history.push(multiNumbers[0] + ' * ' + multiNumbers[1] + ' = ' + multiResult);
     }
 }
 
 Calculator.prototype.divide = function (divNum1, divNum2) {
-    const divNumb1 = parseFloat(divNum1);
-    const divNumb2 = parseFloat(divNum2);
+    const divNumbers = this.convertNumbers(divNum1, divNum2);
 
-    if (divNumb2 === 0) {
+    if (divNumbers[1] === 0) {
         return alert('Podaj wartość większą niż 0');
     }
-    else if (!Number.isNaN(divNumb1) && !Number.isNaN(divNumb2)) {
-        const divResult = divNumb1 / divNumb2;
-        this.history.push(divNumb1 + ' / ' + divNumb2 + ' = ' + divResult);
+    else if (this.areValidNumbers(divNumbers)) {
+        const divResult = divNumbers[0] / divNumbers[1];
+        this.history.push(divNumbers[0] + ' / ' + divNumbers[1] + ' = ' + divResult);
     }
 }
 
 Calculator.prototype.power = function (powNum1, powNum2) {
-    const powNumb1 = parseFloat(powNum1);
-    const powNumb2 = parseFloat(powNum2);
+    const powNumbers = this.convertNumbers(powNum1, powNum2);
 
-    if (powNumb1 === 0 || powNumb2 === 0) {
+    if (powNumbers[0] === 0 || powNumbers[1] === 0) {
         return alert('Podaj wartość większą niż 0');
     }
-    else if (!Number.isNaN(powNumb1) && !Number.isNaN(powNumb2)) {
+    else if (this.areValidNumbers(powNumbers)) {
         let powResult = 1;
         let i = 1;
         let expression = '';
 
-        if (powNumb1 > 0 && powNumb2 > 0) {
-            while (i <= powNumb2) {
-                if (i < powNumb2) {
-                    expression += powNumb1 + ' * ';
-                } else { expression += powNumb1 }
-                powResult *= powNumb1;
+        if (powNumbers[0] > 0 && powNumbers[1] > 0) {
+            while (i <= powNumbers[1]) {
+                if (i < powNumbers[1]) {
+                    expression += powNumbers[0] + ' * ';
+                } else { expression += powNumbers[0] }
+                powResult *= powNumbers[0];
                 i++;
             }
             this.history.push(expression + ' = ' + powResult);
