@@ -16,8 +16,18 @@ Calculator.prototype.add = function (addNum1, addNum2) {
     const addNumb2 = parseFloat(addNum2);
 
     if (!Number.isNaN(addNumb1) && !Number.isNaN(addNumb2)) {
-        const result = addNumb1 + addNumb2;
-       this.history.push(addNumb1 + ' + ' + addNumb2 + ' = ' + result);
+        const addResult = addNumb1 + addNumb2;
+       this.history.push(addNumb1 + ' + ' + addNumb2 + ' = ' + addResult);
+    }
+}
+
+Calculator.prototype.subtract = function (subNum1, subNum2) {
+    const subNumb1 = parseFloat(subNum1);
+    const subNumb2 = parseFloat(subNum2);
+
+    if(!Number.isNaN(subNumb1) && !Number.isNaN(subNumb2)) {
+        const subResult = subNum1 - subNum2;
+        this.history.push(subNumb1 + ' - ' + subNumb2 + ' = ' + subResult);
     }
 }
 
@@ -36,6 +46,9 @@ do {
 
         if (action === '+') {
             calc.add(number1, number2);
+        }
+        if(action === '-') {
+            calc.subtract(number1, number2);
         }
     }
 
