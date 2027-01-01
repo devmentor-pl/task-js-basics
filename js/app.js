@@ -18,15 +18,17 @@ Calculator.prototype.convertNumbers = function (num1, num2) {
 Calculator.prototype.areValidNumbers = function (numbers) {
     return !Number.isNaN(numbers[0]) && !Number.isNaN(numbers[1]);
 }
+Calculator.prototype.addToHistory = function (numbers, action, result) {
+    this.history.push(numbers[0] + ' ' + action + ' ' + numbers[1] + ' = ' + result);
+}
 
 Calculator.prototype.add = function (addNum1, addNum2) {
     const addNumbers = this.convertNumbers(addNum1, addNum2);
 
     if (this.areValidNumbers(addNumbers)) {
         const addResult = addNumbers[0] + addNumbers[1];
-        this.history.push(addNumbers[0] + ' + ' + addNumbers[1] + ' = ' + addResult);
+        this.addToHistory(addNumbers, '+', addResult);
     }
-
 }
 
 Calculator.prototype.subtract = function (subNum1, subNum2) {
@@ -34,7 +36,7 @@ Calculator.prototype.subtract = function (subNum1, subNum2) {
 
     if (this.areValidNumbers(subNumbers)) {
         const subResult = subNumbers[0] - subNumbers[1];
-        this.history.push(subNumbers[0] + ' - ' + subNumbers[1] + ' = ' + subResult);
+        this.addToHistory(subNumbers, '-', subResult);
     }
 }
 
@@ -43,7 +45,7 @@ Calculator.prototype.multiply = function (multiNum1, multiNum2) {
 
     if (this.areValidNumbers(multiNumbers)) {
         const multiResult = multiNumbers[0] * multiNumbers[1]
-        this.history.push(multiNumbers[0] + ' * ' + multiNumbers[1] + ' = ' + multiResult);
+        this.addToHistory(multiNumbers, '*', multiResult);
     }
 }
 
@@ -55,7 +57,7 @@ Calculator.prototype.divide = function (divNum1, divNum2) {
     }
     else if (this.areValidNumbers(divNumbers)) {
         const divResult = divNumbers[0] / divNumbers[1];
-        this.history.push(divNumbers[0] + ' / ' + divNumbers[1] + ' = ' + divResult);
+        this.addToHistory(divNumbers, '/', divResult);
     }
 }
 
